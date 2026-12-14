@@ -1,33 +1,28 @@
-#!/usr/bin/env python3
-"""Lock the Character, Lock the Look entry.
+"""Write Milo's rocket video formula to /output/entry.txt.
 
-Writes one reusable AI video formula (original character Milo) to
-/output/entry.txt. Deterministic: stdlib only, no network, no randomness,
-no clock; the same bytes on every run.
+Deterministic, stdlib only: no network, no randomness, no clock.
+The formula locks one original character across six shots and one voice.
 """
 
 import os
 
 FORMULA = (
-    "LOCKED LOOK \u2014 Milo Builds a Rocket, 60s, 6x10s. "
-    "1 Milo, 9: round face, 3 freckles/cheek, copper buzz cut, teal overalls, "
-    "striped shirt, red sneakers, brass goggles. "
-    "Palette teal #0E7C7B, cream, brass #C08A2C. Head 1/4 height. "
-    "Outfit, hair, palette never change. "
-    "2 REF SHEET: front, 3/4, side, 5 faces, 3 poses, white; "
-    "first frame of every shot. "
-    "3 SHOT: '[Milo+anchors], [action], [medium, eye level], [warm key left], "
-    "[soft 3D], NEG: extra limbs, new face, new clothes, text'. "
-    "4 KEEP: seed 42; same ref every shot; LoRA/adapter 0.7 if supported; "
-    "same wrench, rocket, garage, pegboard; cut on action, match eyeline. "
-    "5 SOUND: one boy voice, bright, 140wpm, pitch +2; one session, all lines; "
-    "max 8 words/shot; lip-sync from audio, mouth shut on pauses; hum -24dB; "
-    "ukulele loop; SFX on the beat. "
-    "6 FINISH: upscale 2x, 24fps, deflicker, re-pin ref if drift; "
-    "1080x1920 H.264 12Mbps. "
-    "7 FIX: face drifts: up ref weight, same seed. "
-    "Voice shifts: re-record, no mixed takes. "
-    "Flicker: lock seed, less denoise."
+    "MILO'S ROCKET \u2014 60s, 6 shots x 10s. Milo, 9, kid inventor: round face, "
+    "freckles, messy copper hair, forehead goggles, teal overalls "
+    "#0E7C7B, cream shirt, brass tool belt #C08A2C, 4 heads tall. "
+    "1 LOCK: ref sheet (front, side, 3/4; happy, focused, worried) + paste "
+    "this anchor in every prompt: face, hair, outfit, palette, "
+    "proportions. 2 SHOT: [Milo + anchor] + action + camera + light + style "
+    "'flat 3D, soft daylight, teal/cream/brass only' + NEG 'no extra limbs, "
+    "no outfit change, no colour drift'. 3 KEEP: seed 42, same ref + "
+    "LoRA/adapter, one wardrobe, same rocket and garage; cut on "
+    "action, match last frame to next first; reject goggle drift. 4 VOICE: one young voice, "
+    "pitch/speed fixed, max 12 words per line, one session; "
+    "lip-sync phoneme pass, check m/b frames. 5 FINISH: upscale 1080p, "
+    "interpolate 24fps, deflicker, re-anchor drift; export "
+    "H.264 16:9. FIX: face off? re-paste anchor, raise ref weight. Voice "
+    "wobbles? re-record, never mix takes. Flicker? re-render, "
+    "seed locked."
 )
 
 
